@@ -1312,8 +1312,9 @@ function updateSmall() {
   
   //Gold/second formula and multipliers
   let diff = Date.now() - game.lastUpdate;
-  diff = diff/(game.gameComps==0 ? 1000 : 10);
+  diff = diff / 1000;
   game.lastUpdate = Date.now();
+	if(gameComps != 0){diff *= 100}
 
   alertString = ""
   if (game.challengesActive) alertString += "<a style='color:#0ff'>!</a> You are in magic challenges<br>"
