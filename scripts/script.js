@@ -94,6 +94,7 @@ function reset() {
     unlockedAchievements: [0,0,0,0,0,0,0,0,0,0,0],
 
     unlocks: 0,
+	gameComps: 0,
     lastMajorChangeVersion: 3, //tracks what version was last played so adjustments can be made in the loading code when necessary. 
     lastUpdate: Date.now(),
     lastSave: 0,
@@ -1301,7 +1302,7 @@ function updateSmall() {
   
   //Gold/second formula and multipliers
   let diff = Date.now() - game.lastUpdate;
-  diff = diff/1000;
+  diff = diff/(game.gameComps==0 ? 1000 : 10);
   game.lastUpdate = Date.now();
 
   alertString = ""
@@ -1462,7 +1463,7 @@ function updateSmall() {
       else if (game.currentHellLayer == 3 || game.currentHellLayer == 4) game.platinumToGet = game.platinumToGet.add(1).log10()
       else if (game.currentHellLayer == 5) game.platinumToGet = game.platinumToGet.add(1).log10().pow(0.5)
     }
-    game.platinumToGet = game.platinumToGet.floor()
+    game.platinumToGet = game.platinumToGet.floor().times(Math.min(gameComps, 1).pow(0.9+Math.min(game.gameComps*0.1, 0.1))
     document.getElementById("platinumToGet").textContent = format(game.platinumToGet, 0)
     if (game.platinumToGet.gt(game.bestPlatinumToGet)) game.bestPlatinumToGet = game.platinumToGet
     document.getElementById("extraPlatinumPerSecond").textContent = format(Decimal.max(game.bestPlatinumToGet.div(10), 2), 0)
@@ -1602,7 +1603,7 @@ function updateSmall() {
       else if (game.currentHellLayer == 3 || game.currentHellLayer == 4) game.uraniumToGet = game.uraniumToGet.add(1).log10()
       else if (game.currentHellLayer == 5) game.uraniumToGet = game.uraniumToGet.add(1).log10().pow(0.5)
     }
-    game.uraniumToGet = game.uraniumToGet.floor()
+    game.uraniumToGet = game.uraniumToGet.floor().times(Math.min(gameComps, 1).pow(0.9+Math.min(game.gameComps*0.1, 0.1))
     document.getElementById("uraniumToGet").textContent = format(game.uraniumToGet, 0)
     if (game.uraniumToGet.gt(game.bestUraniumToGet)) game.bestUraniumToGet = game.uraniumToGet
     document.getElementById("extraUraniumPerSecond").textContent = format(Decimal.max(game.bestUraniumToGet.div(10), 1), 0)
@@ -1795,7 +1796,7 @@ function updateSmall() {
     if (game.unlocks >= 26) game.plutoniumToGet = game.plutoniumToGet.pow(game.holyFireUpgradesBought[3].pow(0.6).mul(2.5).add(1))
 		if (game.unlocks >= 32) game.plutoniumToGet = game.plutoniumToGet.pow(game.oganessonUpgradesBought[0] / 50 + 1)
 		if (game.unlocks >= 36) game.plutoniumToGet = game.plutoniumToGet.pow(new Decimal(1.2).pow(game.finalityEssenceUpgradesBought[2].pow(0.5)))
-    game.plutoniumToGet = game.plutoniumToGet.floor()
+    game.plutoniumToGet = game.plutoniumToGet.floor().times(Math.min(gameComps, 1).pow(0.9+Math.min(game.gameComps*0.1, 0.1))
     document.getElementById("plutoniumToGet").textContent = format(game.plutoniumToGet, 0)
     if (game.plutoniumToGet.gt(game.bestPlutoniumToGet)) game.bestPlutoniumToGet = game.plutoniumToGet
     document.getElementById("extraPlutoniumPerSecond").textContent = format(Decimal.max(game.bestPlutoniumToGet.div(10), 0), 0)
@@ -2014,6 +2015,7 @@ function updateSmall() {
 		if (game.unlockedAchievements[24] > 2) game.oganessonPerSecond = game.oganessonPerSecond.mul(10)
 		if (game.unlocks >= 33) game.oganessonPerSecond = game.oganessonPerSecond.mul(new Decimal(1.5).pow(game.darkEssenceUpgradesBought[1].pow(0.6)))
 		if (game.unlocks >= 35 && game.nuclearPastaState == 5) game.oganessonPerSecond = game.oganessonPerSecond.mul(Decimal.min(new Decimal(1.5).pow(game.nuclearPasta.pow(0.6)), 1e30))
+		game.oganessonPerSecond = game.oganessonPerSecond.times(Math.min(gameComps, 1))
 		document.getElementById("oganesson").textContent = format(game.oganesson, 0)
 		document.getElementsByClassName("resourceText")[26].textContent = format(game.oganesson, 0)
 		document.getElementById("oganessonPerSecond").textContent = format(game.oganessonPerSecond, 0)
@@ -2102,7 +2104,7 @@ function updateSmall() {
 			else {
 				document.getElementById("deathEssenceUpgrade3Softcap").textContent = ""
 			}
-			deathEssenceUpgrade3Effect = new Decimal(10).pow(deathEssenceUpgrade3Effect)
+		 	deathEssenceUpgrade3Effect = new Decimal(10).pow(deathEssenceUpgrade3Effect)
 			document.getElementsByClassName("deathEssenceUpgradeEffect")[2].textContent = format(deathEssenceUpgrade3Effect, 2)
 		}
 		else {
