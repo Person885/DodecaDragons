@@ -1314,7 +1314,7 @@ function updateSmall() {
   let diff = Date.now() - game.lastUpdate;
   diff = diff / 1000;
   game.lastUpdate = Date.now();
-	if(gameComps != 0){diff *= 100}
+	if(game.gameComps != 0){diff *= 100}
 
   alertString = ""
   if (game.challengesActive) alertString += "<a style='color:#0ff'>!</a> You are in magic challenges<br>"
