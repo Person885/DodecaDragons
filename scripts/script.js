@@ -2224,7 +2224,7 @@ function updateLarge() {
   if (game.platinumConvertCooldown > 0) {
     game.platinumConvertCooldown -= 0.5*timeMult 
     document.getElementById("platinumConvertCooldown").textContent = format(game.platinumConvertCooldown, 0)
-    if (game.platinumConvertCooldown == 0) document.getElementById("platinumConvertButton").disabled = false
+    if (game.platinumConvertCooldown <= 0) document.getElementById("platinumConvertButton").disabled = false
   }
   if (game.platinumUpgradesBought[4] == 1) game.platinum = game.platinum.add(game.platinumToGet.div(timeDivider))
   if (game.unlocks >= 3) game.platinum = game.platinum.add(Decimal.max(game.bestPlatinumToGet.div(20), 2).times(timeMult))
@@ -2233,7 +2233,7 @@ function updateLarge() {
   if (game.uraniumConvertCooldown > 0) {
     game.uraniumConvertCooldown -= 0.5*timeMult
     document.getElementById("uraniumConvertCooldown").textContent = format(game.uraniumConvertCooldown, 0)
-    if (game.uraniumConvertCooldown == 0) document.getElementById("uraniumConvertButton").disabled = false
+    if (game.uraniumConvertCooldown <= 0) document.getElementById("uraniumConvertButton").disabled = false
   }
   if (game.unlocks >= 7) game.uranium = game.uranium.add(Decimal.max(game.bestUraniumToGet.div(20), 1).times(timeMult))
   
@@ -2241,7 +2241,7 @@ function updateLarge() {
   if (game.dragonTimeCooldown > 0) {
     game.dragonTimeCooldown -= 0.5*timeMult
     document.getElementById("dragonTimeCooldown").textContent = format(game.dragonTimeCooldown, 0)
-    if (game.dragonTimeCooldown == 0) document.getElementById("dragonSpendTimeButton").disabled = false
+    if (game.dragonTimeCooldown <= 0) document.getElementById("dragonSpendTimeButton").disabled = false
   }
   if (game.unlockedAchievements[6] > 0) {
     dragonSpendTime()
@@ -2254,7 +2254,7 @@ function updateLarge() {
   if (game.plutoniumConvertCooldown > 0) {
     game.plutoniumConvertCooldown -= 0.5*timeMult
     document.getElementById("plutoniumConvertCooldown").textContent = format(game.plutoniumConvertCooldown, 0)
-    if (game.plutoniumConvertCooldown == 0) document.getElementById("plutoniumConvertButton").disabled = false
+    if (game.plutoniumConvertCooldown <= 0) document.getElementById("plutoniumConvertButton").disabled = false
   }
   if (game.unlocks >= 20) game.plutonium = game.plutonium.add(Decimal.max(game.bestPlutoniumToGet.div(20), 0).times(timeMult))
   
