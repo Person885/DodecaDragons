@@ -2235,7 +2235,7 @@ function updateLarge() {
     document.getElementById("uraniumConvertCooldown").textContent = format(game.uraniumConvertCooldown, 0)
     if (game.uraniumConvertCooldown == 0) document.getElementById("uraniumConvertButton").disabled = false
   }
-  if (game.unlocks >= 7) game.uranium = game.uranium.add(Decimal.max(game.bestUraniumToGet.div(20), 1).times(timeMult)
+  if (game.unlocks >= 7) game.uranium = game.uranium.add(Decimal.max(game.bestUraniumToGet.div(20), 1).times(timeMult))
   
   //Handles the dragon time spending cooldown
   if (game.dragonTimeCooldown > 0) {
