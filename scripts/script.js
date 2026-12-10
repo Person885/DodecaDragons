@@ -1474,7 +1474,7 @@ function updateSmall() {
       else if (game.currentHellLayer == 3 || game.currentHellLayer == 4) game.platinumToGet = game.platinumToGet.add(1).log10()
       else if (game.currentHellLayer == 5) game.platinumToGet = game.platinumToGet.add(1).log10().pow(0.5)
     }
-    game.platinumToGet = game.platinumToGet.times(Math.min(game.gameComps, 1)).pow(0.9+Math.min(game.gameComps*0.1, 0.1)).floor()
+    game.platinumToGet = game.platinumToGet.times(Math.max(game.gameComps, 1)).pow(0.9+Math.max(game.gameComps*0.1, 0.1)).floor()
     document.getElementById("platinumToGet").textContent = format(game.platinumToGet, 0)
     if (game.platinumToGet.gt(game.bestPlatinumToGet)) game.bestPlatinumToGet = game.platinumToGet
     document.getElementById("extraPlatinumPerSecond").textContent = format(Decimal.max(game.bestPlatinumToGet.div(10), 2), 0)
@@ -1614,7 +1614,7 @@ function updateSmall() {
       else if (game.currentHellLayer == 3 || game.currentHellLayer == 4) game.uraniumToGet = game.uraniumToGet.add(1).log10()
       else if (game.currentHellLayer == 5) game.uraniumToGet = game.uraniumToGet.add(1).log10().pow(0.5)
     }
-    game.uraniumToGet = game.uraniumToGet.times(Math.min(game.gameComps, 1)).pow(0.9+Math.min(game.gameComps*0.1, 0.1)).floor()
+    game.uraniumToGet = game.uraniumToGet.times(Math.max(game.gameComps, 1)).pow(0.9+Math.max(game.gameComps*0.1, 0.1)).floor()
     document.getElementById("uraniumToGet").textContent = format(game.uraniumToGet, 0)
     if (game.uraniumToGet.gt(game.bestUraniumToGet)) game.bestUraniumToGet = game.uraniumToGet
     document.getElementById("extraUraniumPerSecond").textContent = format(Decimal.max(game.bestUraniumToGet.div(10), 1), 0)
@@ -1807,7 +1807,7 @@ function updateSmall() {
     if (game.unlocks >= 26) game.plutoniumToGet = game.plutoniumToGet.pow(game.holyFireUpgradesBought[3].pow(0.6).mul(2.5).add(1))
 		if (game.unlocks >= 32) game.plutoniumToGet = game.plutoniumToGet.pow(game.oganessonUpgradesBought[0] / 50 + 1)
 		if (game.unlocks >= 36) game.plutoniumToGet = game.plutoniumToGet.pow(new Decimal(1.2).pow(game.finalityEssenceUpgradesBought[2].pow(0.5)))
-    game.plutoniumToGet = game.plutoniumToGet.times(Math.min(game.gameComps, 1)).pow(0.9+Math.min(game.gameComps*0.1, 0.1)).floor()
+    game.plutoniumToGet = game.plutoniumToGet.times(Math.max(game.gameComps, 1)).pow(0.9+Math.max(game.gameComps*0.1, 0.1)).floor()
     document.getElementById("plutoniumToGet").textContent = format(game.plutoniumToGet, 0)
     if (game.plutoniumToGet.gt(game.bestPlutoniumToGet)) game.bestPlutoniumToGet = game.plutoniumToGet
     document.getElementById("extraPlutoniumPerSecond").textContent = format(Decimal.max(game.bestPlutoniumToGet.div(10), 0), 0)
@@ -2026,7 +2026,7 @@ function updateSmall() {
 		if (game.unlockedAchievements[24] > 2) game.oganessonPerSecond = game.oganessonPerSecond.mul(10)
 		if (game.unlocks >= 33) game.oganessonPerSecond = game.oganessonPerSecond.mul(new Decimal(1.5).pow(game.darkEssenceUpgradesBought[1].pow(0.6)))
 		if (game.unlocks >= 35 && game.nuclearPastaState == 5) game.oganessonPerSecond = game.oganessonPerSecond.mul(Decimal.min(new Decimal(1.5).pow(game.nuclearPasta.pow(0.6)), 1e30))
-		game.oganessonPerSecond = game.oganessonPerSecond.times(Math.min(game.gameComps, 1))
+		game.oganessonPerSecond = game.oganessonPerSecond.times(Math.max(game.gameComps, 1))
 		document.getElementById("oganesson").textContent = format(game.oganesson, 0)
 		document.getElementsByClassName("resourceText")[26].textContent = format(game.oganesson, 0)
 		document.getElementById("oganessonPerSecond").textContent = format(game.oganessonPerSecond, 0)
