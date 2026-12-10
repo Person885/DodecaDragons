@@ -450,6 +450,16 @@ function hardReset() {
     location.reload()
   }
 }
+function NGReset{
+	if (confirm("Your dragon, after becoming the omniverse, can transcend, allowing quicker progression but leaving you with only your achievements"){
+	const achs = game.unlockedAchievements
+	const comps = game.gameComps+1
+	reset()
+	game.unlockedAchievements = achs
+	game.gameComps = comps
+	save()
+	location.reload()
+}}
 
 function save() {
   //console.log("saving")
