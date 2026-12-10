@@ -2207,7 +2207,7 @@ let timeSinceLastUpdate = Date.now()
 function updateLarge() {
   if (timeStopped) return;
 	timeDivider = Math.max(1000 / (Date.now() - timeSinceLastUpdate), 0.0001)
-	if (game.gameComps >= 1){timeDivider *= 0.01)
+	if (game.gameComps >= 1){timeDivider *= 0.01}
   
   //Adds to the user's gold
   if (game.unlocks < 35 || game.nuclearPastaUpgradesBought[3] || (game.nuclearPastaState != 2 && game.nuclearPastaState != 5)) game.gold = game.gold.add(game.goldPerSecond.div(timeDivider))
