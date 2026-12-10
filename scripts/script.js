@@ -2207,7 +2207,11 @@ let timeSinceLastUpdate = Date.now()
 function updateLarge() {
   if (timeStopped) return;
 	timeDivider = Math.max(1000 / (Date.now() - timeSinceLastUpdate), 0.0001)
-	if (game.gameComps >= 1){timeDivider *= 0.01}
+	let timeMult = 1
+	if (game.gameComps >= 1){
+		timeMult = 10
+		timeDivider /= 10
+	}
   
   //Adds to the user's gold
   if (game.unlocks < 35 || game.nuclearPastaUpgradesBought[3] || (game.nuclearPastaState != 2 && game.nuclearPastaState != 5)) game.gold = game.gold.add(game.goldPerSecond.div(timeDivider))
@@ -2218,24 +2222,24 @@ function updateLarge() {
   
   //Handles the platinum convert button cooldown
   if (game.platinumConvertCooldown > 0) {
-    game.platinumConvertCooldown -= 0.5
+    game.platinumConvertCooldown -= 0.5*timeMult 
     document.getElementById("platinumConvertCooldown").textContent = format(game.platinumConvertCooldown, 0)
     if (game.platinumConvertCooldown == 0) document.getElementById("platinumConvertButton").disabled = false
   }
   if (game.platinumUpgradesBought[4] == 1) game.platinum = game.platinum.add(game.platinumToGet.div(timeDivider))
-  if (game.unlocks >= 3) game.platinum = game.platinum.add(Decimal.max(game.bestPlatinumToGet.div(20), 2))
+  if (game.unlocks >= 3) game.platinum = game.platinum.add(Decimal.max(game.bestPlatinumToGet.div(20), 2).times(timeMult))
   
   //Handles the uranium convert button cooldown
   if (game.uraniumConvertCooldown > 0) {
-    game.uraniumConvertCooldown -= 0.5
+    game.uraniumConvertCooldown -= 0.5*timeMult
     document.getElementById("uraniumConvertCooldown").textContent = format(game.uraniumConvertCooldown, 0)
     if (game.uraniumConvertCooldown == 0) document.getElementById("uraniumConvertButton").disabled = false
   }
-  if (game.unlocks >= 7) game.uranium = game.uranium.add(Decimal.max(game.bestUraniumToGet.div(20), 1))
+  if (game.unlocks >= 7) game.uranium = game.uranium.add(Decimal.max(game.bestUraniumToGet.div(20), 1).times(timeMult)
   
   //Handles the dragon time spending cooldown
   if (game.dragonTimeCooldown > 0) {
-    game.dragonTimeCooldown -= 0.5
+    game.dragonTimeCooldown -= 0.5*timeMult
     document.getElementById("dragonTimeCooldown").textContent = format(game.dragonTimeCooldown, 0)
     if (game.dragonTimeCooldown == 0) document.getElementById("dragonSpendTimeButton").disabled = false
   }
@@ -2248,14 +2252,14 @@ function updateLarge() {
 
   //Handles the plutonium convert button cooldown
   if (game.plutoniumConvertCooldown > 0) {
-    game.plutoniumConvertCooldown -= 0.5
+    game.plutoniumConvertCooldown -= 0.5*timeMult
     document.getElementById("plutoniumConvertCooldown").textContent = format(game.plutoniumConvertCooldown, 0)
     if (game.plutoniumConvertCooldown == 0) document.getElementById("plutoniumConvertButton").disabled = false
   }
-  if (game.unlocks >= 20) game.plutonium = game.plutonium.add(Decimal.max(game.bestPlutoniumToGet.div(20), 0))
+  if (game.unlocks >= 20) game.plutonium = game.plutonium.add(Decimal.max(game.bestPlutoniumToGet.div(20), 0).times(timeMult))
   
   if (game.unlockedAchievements[3] > 7) {game.magic = game.magic.add(game.magicToGet.div(timeDivider))}
-  else if (game.unlockedAchievements[3] > 5) {game.magic = game.magic.add(game.magicToGet.div(100))}
+  else if (game.unlockedAchievements[3] > 5) {game.magic = game.magic.add(game.magicToGet.div(100).times(timeMult))}
   magicHardcap = new Decimal("e5000000")
   if (game.tomeUpgradesBought[8] == true) magicHardcap = magicHardcap.pow(game.blueFireUpgradesBought[3].pow(0.7).mul(5).add(1))
   if (game.magic.gt(magicHardcap)) {
@@ -2274,7 +2278,7 @@ function updateLarge() {
   if (game.unlocks >= 22) game.orangeSigilPower = game.orangeSigilPower.add(game.orangeSigilPowerPerSecond.div(timeDivider))
   if (game.unlocks >= 23) game.yellowSigilPower = game.yellowSigilPower.add(game.yellowSigilPowerPerSecond.div(timeDivider))
   if (game.unlocks >= 26 && game.holyTetrahedronUpgradesBought[11]) game.holyFire = game.holyFire.add(game.holyFirePerSecond.div(timeDivider))
-  if (game.holyOctahedronUpgradesBought[4]) game.holyTetrahedrons = game.holyTetrahedrons.add(0.5)
+  if (game.holyOctahedronUpgradesBought[4]) game.holyTetrahedrons = game.holyTetrahedrons.add(0.5*timeMult)
 	if (game.unlocks >= 31) game.cosmicPlague = game.cosmicPlague.add(game.cosmicPlaguePerSecond.div(timeDivider))
 	if (game.unlocks >= 33) {
 		game.lightEssence = game.lightEssence.add(game.lightEssencePerSecond.div(timeDivider))
@@ -2288,11 +2292,11 @@ function updateLarge() {
 	game.oganesson = game.oganesson.add(game.oganessonPerSecond.div(timeDivider))
   if (game.unlockedAchievements[0] > 8 && game.minerAutoBuyMax) buyMaxMiners()
   if (game.unlockedAchievements[13] > 0) {
-    game.cyanSigils = game.cyanSigils.add(game.cyanSigilsToGet.div(20))
-    game.blueSigils = game.blueSigils.add(game.blueSigilsToGet.div(20))
-    game.indigoSigils = game.indigoSigils.add(game.indigoSigilsToGet.div(20))
-    game.violetSigils = game.violetSigils.add(game.violetSigilsToGet.div(20))
-    game.pinkSigils = game.pinkSigils.add(game.pinkSigilsToGet.div(20))
+    game.cyanSigils = game.cyanSigils.add(game.cyanSigilsToGet.div(20).times(timeMult))
+    game.blueSigils = game.blueSigils.add(game.blueSigilsToGet.div(20).times(timeMult))
+    game.indigoSigils = game.indigoSigils.add(game.indigoSigilsToGet.div(20).times(timeMult))
+    game.violetSigils = game.violetSigils.add(game.violetSigilsToGet.div(20).times(timeMult))
+    game.pinkSigils = game.pinkSigils.add(game.pinkSigilsToGet.div(20).times(timeMult))
   }
   if (game.unlockedAchievements[15] > 0) {
     idealTradeLevel = (game.cyanSigils.div(500000)).log10().div(0.178)
@@ -2306,7 +2310,7 @@ function updateLarge() {
 		if (game.voidMagicUpgradesBought[11] == true) knowledgeRewardTemp = knowledgeRewardTemp.mul("e12000")
 		if (game.unlocks >= 33 && game.darkEssenceUpgradesBought[2].gt(0)) knowledgeRewardTemp = knowledgeRewardTemp.mul(new Decimal(10).pow(new Decimal(2).pow(game.darkEssenceUpgradesBought[2].pow(0.5)).mul(5e9)))
     knowledgeRewardTemp = knowledgeRewardTemp.div(2).floor()
-    game.knowledge = game.knowledge.add(knowledgeRewardTemp)
+    game.knowledge = game.knowledge.add(knowledgeRewardTemp.times(timeMult))
     if (game.knowledge.gte(game.highestKnowledge)) game.highestKnowledge = game.knowledge
     document.getElementById("knowledgePerSecond").textContent = " (" + format(knowledgeRewardTemp, 0) + "/s)"
   }
@@ -2340,8 +2344,8 @@ function updateLarge() {
 	if (game.unlockedAchievements[24] > 9) gainMaxPasta()
 	
 	if (game.unlocks >= 35) {
-		game.nuclearPastaCooldown -= 0.5
-		if (game.nuclearPastaCooldown == 0) {
+		game.nuclearPastaCooldown -= 0.5*timeMult
+		if (game.nuclearPastaCooldown <= 0) {
 			game.nuclearPastaCooldown = 30
 			setNuclearPastaState()
 			game.nuclearPastaExtended = false
