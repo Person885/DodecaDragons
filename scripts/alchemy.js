@@ -22,28 +22,29 @@ function platinumConvert() {
 }
 
 function buyPlatinumUpgrade(x) {
+	const spend = game.gameComps <= 1 ? 1 : 0
   //For each upgrade (if affordable): subtracts platinum based on cost, adds 1 to the upgrade amount bought, disables button if maximum amount is reached
   if (x==1 && game.platinumUpgradesBought[0] < 20 && game.platinum.gte(200)) {
-    game.platinum = game.platinum.sub(200)
+    game.platinum = game.platinum.sub(200*spend)
     game.platinumUpgradesBought[0]++
     document.getElementsByClassName("platinumUpgradesBought")[0].innerHTML = game.platinumUpgradesBought[0]
     if (game.platinumUpgradesBought[0] == 20) document.getElementsByClassName("platinumUpgrade")[0].disabled = true
   }
   else if (x==2 && game.platinumUpgradesBought[1] < 20 && game.platinum.gte(500)) {
-    game.platinum = game.platinum.sub(500)
+    game.platinum = game.platinum.sub(500*spend)
     game.platinumUpgradesBought[1]++
     document.getElementsByClassName("platinumUpgradesBought")[1].innerHTML = game.platinumUpgradesBought[1]
     if (game.platinumUpgradesBought[1] == 20) document.getElementsByClassName("platinumUpgrade")[1].disabled = true
   }
   else if (x==3 && game.platinumUpgradesBought[2] < 1 && game.platinum.gte(750)) {
-    game.platinum = game.platinum.sub(750)
+    game.platinum = game.platinum.sub(750*spend)
     game.platinumUpgradesBought[2]++
     document.getElementsByClassName("platinumUpgradesBought")[2].innerHTML = game.platinumUpgradesBought[2]
     document.getElementsByClassName("platinumUpgrade")[2].disabled = true
     document.getElementsByClassName("fireUpgrade")[5].style.display = "inline-block"
   }
   else if (x==4 && game.platinumUpgradesBought[3] < 5 && game.platinum.gte(1500)) {
-    game.platinum = game.platinum.sub(1500)
+    game.platinum = game.platinum.sub(1500*spend)
     game.platinumUpgradesBought[3]++
     document.getElementsByClassName("platinumUpgradesBought")[3].innerHTML = game.platinumUpgradesBought[3]
     if (game.platinumUpgradesBought[3] == 5) document.getElementsByClassName("platinumUpgrade")[3].disabled = true
@@ -51,32 +52,32 @@ function buyPlatinumUpgrade(x) {
     document.getElementById("minerCost").textContent = format(game.minerCost, 0)
   }
   else if (x==5 && game.platinumUpgradesBought[4] < 1 && game.platinum.gte(2000)) {
-    game.platinum = game.platinum.sub(2000)
+    game.platinum = game.platinum.sub(2000*spend)
     game.platinumUpgradesBought[4]++
     document.getElementsByClassName("platinumUpgradesBought")[4].innerHTML = game.platinumUpgradesBought[4]
     document.getElementsByClassName("platinumUpgrade")[4].disabled = true
   }
   else if (x==6 && game.platinumUpgradesBought[5] < 4 && game.platinum.gte(15000)) {
-    game.platinum = game.platinum.sub(15000)
+    game.platinum = game.platinum.sub(15000*spend)
     game.platinumUpgradesBought[5]++
     document.getElementsByClassName("platinumUpgradesBought")[5].innerHTML = game.platinumUpgradesBought[5]
     if (game.platinumUpgradesBought[5] == 4) document.getElementsByClassName("platinumUpgrade")[5].disabled = true
   }
   else if (x==7 && game.platinumUpgradesBought[6] < 20 && game.platinum.gte(1e6)) {
-    game.platinum = game.platinum.sub(1e6)
+    game.platinum = game.platinum.sub(1e6*spend)
     game.platinumUpgradesBought[6]++
     document.getElementsByClassName("platinumUpgradesBought")[6].innerHTML = game.platinumUpgradesBought[6]
     if ((!game.magicUpgradesBought[10] && game.platinumUpgradesBought[6] == 10) || game.platinumUpgradesBought[6] == 20) document.getElementsByClassName("platinumUpgrade")[6].disabled = true
     document.getElementById("platinumUpgrade7Effect").textContent = format(new Decimal(1.5).pow(game.platinumUpgradesBought[6]), 2)
   }
   else if (x==8 && game.platinumUpgradesBought[7] < 5 && game.platinum.gte(1e22)) {
-    game.platinum = game.platinum.sub(1e22)
+    game.platinum = game.platinum.sub(1e22*spend)
     game.platinumUpgradesBought[7]++
     document.getElementsByClassName("platinumUpgradesBought")[7].innerHTML = game.platinumUpgradesBought[7]
     if (game.platinumUpgradesBought[7] == 5) document.getElementsByClassName("platinumUpgrade")[7].disabled = true
   }
   else if (x==9 && game.platinumUpgradesBought[8] < 5 && game.platinum.gte(1e30)) {
-    game.platinum = game.platinum.sub(1e30)
+    game.platinum = game.platinum.sub(1e30*spend)
     game.platinumUpgradesBought[8]++
     document.getElementsByClassName("platinumUpgradesBought")[8].innerHTML = game.platinumUpgradesBought[8]
     if (game.platinumUpgradesBought[8] == 5) document.getElementsByClassName("platinumUpgrade")[8].disabled = true
@@ -84,32 +85,33 @@ function buyPlatinumUpgrade(x) {
 }
 
 function platinumMaxAll() {
+	const spend = game.gameComps <= 1 ? 1 : 0
   //For each upgrade in order (if affordable): determines the maximum upgrades buyable, subtracts platinum based on cost, adds to the upgrade amount bought (up to the maximum), disables button if maximum amount is reached
-  PU1AmountCanBuy = game.platinum.div(200).floor()
+  PU1AmountCanBuy = game.platinum.div(200).floor().times(spend===0?200:1)
   PU1AmountToBuy = Decimal.min(PU1AmountCanBuy, 20 - game.platinumUpgradesBought[0]).toNumber()
-  game.platinum = game.platinum.sub(PU1AmountToBuy * 200)
+  game.platinum = game.platinum.sub(PU1AmountToBuy * 200 * spend)
   game.platinumUpgradesBought[0] += PU1AmountToBuy
   document.getElementsByClassName("platinumUpgradesBought")[0].innerHTML = game.platinumUpgradesBought[0]
   if (game.platinumUpgradesBought[0] == 20) document.getElementsByClassName("platinumUpgrade")[0].disabled = true
 
-  PU2AmountCanBuy = game.platinum.div(500).floor()
+  PU2AmountCanBuy = game.platinum.div(500).floor().times(spend===0?200:1)
   PU2AmountToBuy = Decimal.min(PU2AmountCanBuy, 20 - game.platinumUpgradesBought[1]).toNumber()
-  game.platinum = game.platinum.sub(PU2AmountToBuy * 500)
+  game.platinum = game.platinum.sub(PU2AmountToBuy * 500 * spend)
   game.platinumUpgradesBought[1] += PU2AmountToBuy
   document.getElementsByClassName("platinumUpgradesBought")[1].innerHTML = game.platinumUpgradesBought[1]
   if (game.platinumUpgradesBought[1] == 20) document.getElementsByClassName("platinumUpgrade")[1].disabled = true
 
   if (game.platinumUpgradesBought[2] < 1 && game.platinum.gte(750)) {
-    game.platinum = game.platinum.sub(750)
+    game.platinum = game.platinum.sub(750 * spend)
     game.platinumUpgradesBought[2]++
     document.getElementsByClassName("platinumUpgradesBought")[2].innerHTML = game.platinumUpgradesBought[2]
     document.getElementsByClassName("platinumUpgrade")[2].disabled = true
     document.getElementsByClassName("fireUpgrade")[5].style.display = "inline-block"
   }
 
-  PU4AmountCanBuy = game.platinum.div(1500).floor()
+  PU4AmountCanBuy = game.platinum.div(1500).floor().times(spend===0?200:1)
   PU4AmountToBuy = Decimal.min(PU4AmountCanBuy, 5 - game.platinumUpgradesBought[3]).toNumber()
-  game.platinum = game.platinum.sub(PU4AmountToBuy * 1500)
+  game.platinum = game.platinum.sub(PU4AmountToBuy * 1500 * spend)
   game.platinumUpgradesBought[3] += PU4AmountToBuy
   document.getElementsByClassName("platinumUpgradesBought")[3].innerHTML = game.platinumUpgradesBought[3]
   if (game.platinumUpgradesBought[3] == 5) document.getElementsByClassName("platinumUpgrade")[3].disabled = true
@@ -117,24 +119,24 @@ function platinumMaxAll() {
   document.getElementById("minerCost").textContent = format(game.minerCost, 0)
 
   if (game.platinumUpgradesBought[4] < 1 && game.platinum.gte(2000)) {
-    game.platinum = game.platinum.sub(2000)
+    game.platinum = game.platinum.sub(2000 * spend)
     game.platinumUpgradesBought[4]++
     document.getElementsByClassName("platinumUpgradesBought")[4].innerHTML = game.platinumUpgradesBought[4]
     document.getElementsByClassName("platinumUpgrade")[4].disabled = true
   }
 
-  PU6AmountCanBuy = game.platinum.div(15000).floor()
+  PU6AmountCanBuy = game.platinum.div(15000).floor().times(spend===0?200:1)
   PU6AmountToBuy = Decimal.min(PU6AmountCanBuy, 4 - game.platinumUpgradesBought[5]).toNumber()
-  game.platinum = game.platinum.sub(PU6AmountToBuy * 15000)
+  game.platinum = game.platinum.sub(PU6AmountToBuy * 15000 * spend)
   game.platinumUpgradesBought[5] += PU6AmountToBuy
   document.getElementsByClassName("platinumUpgradesBought")[5].innerHTML = game.platinumUpgradesBought[5]
   if (game.platinumUpgradesBought[5] == 4) document.getElementsByClassName("platinumUpgrade")[5].disabled = true
 
   if (game.magicUpgradesBought[7] || game.unlocks >= 10) {
-    PU7AmountCanBuy = game.platinum.div(1e6).floor()
+    PU7AmountCanBuy = game.platinum.div(1e6).floor().times(spend===0?200:1)
     if (game.magicUpgradesBought[10]) {PU7AmountToBuy = Decimal.min(PU7AmountCanBuy, 20 - game.platinumUpgradesBought[6]).toNumber()}
     else {PU7AmountToBuy = Decimal.min(PU7AmountCanBuy, 10 - game.platinumUpgradesBought[6]).toNumber()}
-    game.platinum = game.platinum.sub(PU7AmountToBuy * 1e6)
+    game.platinum = game.platinum.sub(PU7AmountToBuy * 1e6 * spend)
     game.platinumUpgradesBought[6] += PU7AmountToBuy
     document.getElementsByClassName("platinumUpgradesBought")[6].innerHTML = game.platinumUpgradesBought[6]
     if ((!game.magicUpgradesBought[10] && game.platinumUpgradesBought[6] == 10) || game.platinumUpgradesBought[6] == 20) document.getElementsByClassName("platinumUpgrade")[6].disabled = true
@@ -142,16 +144,16 @@ function platinumMaxAll() {
   }
 
   if (game.unlocks >= 8 || game.unlocks >= 10) {
-    PU8AmountCanBuy = game.platinum.div(1e22).floor()
+    PU8AmountCanBuy = game.platinum.div(1e22).floor().times(spend===0?200:1)
     PU8AmountToBuy = Decimal.min(PU8AmountCanBuy, 5 - game.platinumUpgradesBought[7]).toNumber()
-    game.platinum = game.platinum.sub(PU8AmountToBuy * 1e22)
+    game.platinum = game.platinum.sub(PU8AmountToBuy * 1e22 * spend)
     game.platinumUpgradesBought[7] += PU8AmountToBuy
     document.getElementsByClassName("platinumUpgradesBought")[7].innerHTML = game.platinumUpgradesBought[7]
     if (game.platinumUpgradesBought[7] == 5) document.getElementsByClassName("platinumUpgrade")[7].disabled = true
 
-    PU9AmountCanBuy = game.platinum.div(1e30).floor()
+    PU9AmountCanBuy = game.platinum.div(1e30).floor().times(spend===0?200:1)
     PU9AmountToBuy = Decimal.min(PU9AmountCanBuy, 5 - game.platinumUpgradesBought[8]).toNumber()
-    game.platinum = game.platinum.sub(PU9AmountToBuy * 1e30)
+    game.platinum = game.platinum.sub(PU9AmountToBuy * 1e30 * 0)
     game.platinumUpgradesBought[8] += PU9AmountToBuy
     document.getElementsByClassName("platinumUpgradesBought")[8].innerHTML = game.platinumUpgradesBought[8]
     if (game.platinumUpgradesBought[8] == 5) document.getElementsByClassName("platinumUpgrade")[8].disabled = true
