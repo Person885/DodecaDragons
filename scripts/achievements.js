@@ -272,7 +272,7 @@ function processAchievementRewards() {
   //pink sigil rewards
   if (game.unlockedAchievements[10] > 1) {document.getElementsByClassName("box")[20].style.display = "block"}
   //knowledge rewards
-  if (game.unlockedAchievements[11] > 0) {document.getElementById("sigilResetAutomation").style.display = "block"}
+  if (game.unlockedAchievements[11] > 0&&game.unlocks>=13) {document.getElementById("sigilResetAutomation").style.display = "block"}
   if (game.unlockedAchievements[11] > 7) {document.getElementById("knowledgeAutoMaxAllButton").style.display = "block"}
   //tome rewards
   if (game.unlockedAchievements[12] > 2) {document.getElementById("knowledgeMaxAllButton").style.display = "block"}
