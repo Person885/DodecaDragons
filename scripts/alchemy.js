@@ -174,6 +174,7 @@ function uraniumConvert() {
 
 function buyUraniumUpgrade(x) {
   //For each upgrade (if affordable): subtracts uranium based on cost, adds 1 to the upgrade amount bought, disables button if maximum amount is reached
+	const uranPre = game.uranium
   if (x==1 && game.uraniumUpgradesBought[0] < 100 && game.uranium.gte(100)) {
     game.uranium = game.uranium.sub(100)
     game.uraniumUpgradesBought[0]++
@@ -204,10 +205,12 @@ function buyUraniumUpgrade(x) {
     document.getElementsByClassName("uraniumUpgradesBought")[4].innerHTML = game.uraniumUpgradesBought[4]
     if (game.uraniumUpgradesBought[4] == 10) document.getElementsByClassName("uraniumUpgrade")[4].disabled = true
   }
+	if (game.gameComps >= 2) { game.uranium = uranPre }
 }
 
 function uraniumMaxAll() {
   //For each upgrade in order (if affordable): determines the maximum upgrades buyable, subtracts uranium based on cost, adds to the upgrade amount bought (up to the maximum), disables button if maximum amount is reached
+  const uranPre = game.uranium 
   UU1AmountCanBuy = game.uranium.div(100).floor()
   UU1AmountToBuy = Decimal.min(UU1AmountCanBuy, 100 - game.uraniumUpgradesBought[0]).toNumber()
   game.uranium = game.uranium.sub(UU1AmountToBuy * 100)
@@ -242,6 +245,7 @@ function uraniumMaxAll() {
   game.uraniumUpgradesBought[4] += UU5AmountToBuy
   document.getElementsByClassName("uraniumUpgradesBought")[4].innerHTML = game.uraniumUpgradesBought[4]
   if (game.uraniumUpgradesBought[4] == 10) document.getElementsByClassName("uraniumUpgrade")[4].disabled = true
+  if (game.gameComps >= 2) { game.uranium = uranPre }
 }
 
 //Unlocks more platinum and uranium upgrades
@@ -271,6 +275,7 @@ function plutoniumConvert() {
 
 function buyPlutoniumUpgrade(x) {
   //For each upgrade (if affordable): subtracts plutonium based on cost, adds 1 to the upgrade amount bought, disables button if maximum amount is reached
+	const plutPre = game.plutonium
   if (x==1 && game.plutoniumUpgradesBought[0] < 40 && game.plutonium.gte(200)) {
     game.plutonium = game.plutonium.sub(200)
     game.plutoniumUpgradesBought[0]++
@@ -301,10 +306,12 @@ function buyPlutoniumUpgrade(x) {
     document.getElementsByClassName("plutoniumUpgradesBought")[4].innerHTML = game.plutoniumUpgradesBought[4]
     if (game.plutoniumUpgradesBought[4] == 20) document.getElementsByClassName("plutoniumUpgrade")[4].disabled = true
   }
+	if (game.gameComps >= 2) { game.plutonium = plutPre }
 }
 
 function plutoniumMaxAll() {
   //For each upgrade in order (if affordable): determines the maximum upgrades buyable, subtracts plutonium based on cost, adds to the upgrade amount bought (up to the maximum), disables button if maximum amount is reached
+  plutPre = game.plutonium 
   PU1AmountCanBuy = game.plutonium.div(200).floor()
   PU1AmountToBuy = Decimal.min(PU1AmountCanBuy, 40 - game.plutoniumUpgradesBought[0]).toNumber()
   game.plutonium = game.plutonium.sub(PU1AmountToBuy * 200)
@@ -339,10 +346,12 @@ function plutoniumMaxAll() {
   game.plutoniumUpgradesBought[4] += PU5AmountToBuy
   document.getElementsByClassName("plutoniumUpgradesBought")[4].innerHTML = game.plutoniumUpgradesBought[4]
   if (game.plutoniumUpgradesBought[4] == 20) document.getElementsByClassName("plutoniumUpgrade")[4].disabled = true
+  if (game.gameComps >= 2) { game.plutonium = plutPre }
 }
 
 function buyOganessonUpgrade(x) {
   //For each upgrade (if affordable): subtracts oganesson based on cost, adds 1 to the upgrade amount bought, disables button if maximum amount is reached
+  oganPre = game.oganesson
   if (x==1 && game.oganessonUpgradesBought[0] < 10 && game.oganesson.gte(100)) {
     game.oganesson = game.oganesson.sub(100)
     game.oganessonUpgradesBought[0]++
@@ -387,4 +396,5 @@ function buyOganessonUpgrade(x) {
     document.getElementsByClassName("oganessonUpgradesBought")[6].innerHTML = game.oganessonUpgradesBought[6]
     if (game.oganessonUpgradesBought[6] == 10) document.getElementsByClassName("oganessonUpgrade")[6].disabled = true
   }
+	if (game.gameComps >= 2) {game.oganesson = oganPre}
 }
