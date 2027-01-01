@@ -2,7 +2,7 @@
 //Unlocks fire upgrades
 function buyFireUpgrades() {
   if (game.gold.gte(5000)) {
-    game.gold = game.gold.sub(5000)
+    if (game.gameComps < 2) { game.gold = game.gold.sub(5000) }
     document.getElementById("buyFireUpgradesButton").style.display = "none"
     document.getElementsByClassName("box")[4].style.display = "block"
     document.getElementsByClassName("upgradeDragonButton")[0].style.display = "block"
@@ -59,7 +59,7 @@ function buyFireUpgrade(x) {
   let costString = 'fireUpgrade' + x + 'Cost'; //string identifying the property for this upgrade's cost
   let boughtString = 'fireUpgrade' + x + 'Bought'; //string identifying the property for how many times this upgrade has been bought
   if (game[costString] === undefined || !game.fire.gte(game[costString])) return; //make sure the upgrade provided by x actually exists, and that we can afford it
-  if (game[costString].lt("e1e9")) game.fire = game.fire.sub(game[costString]);
+  if (game[costString].lt("e1e9")&&game.gameComps<2) game.fire = game.fire.sub(game[costString]);
   game[boughtString] = game[boughtString].add(1);
   game[costString] = new Decimal(fireUpgradeBase[x]).pow(game[boughtString]).mul(fireUpgradeInitialCosts[x]).floor(); //update cost to reflect new count
   document.getElementById(costString).textContent = format(game[costString], 0);
@@ -140,7 +140,7 @@ function fireBuyMax(x) {
   let boughtString = 'fireUpgrade' + x + 'Bought'; //string identifying the property for how many times this upgrade has been bought
   let amtToBuy = Decimal.affordGeometricSeries(amtToSpend, fireUpgradeInitialCosts[x], fireUpgradeBase[x], game[boughtString]); //calculate how many we can afford
   let costToBuy = Decimal.sumGeometricSeries(amtToBuy, fireUpgradeInitialCosts[x], fireUpgradeBase[x], game[boughtString]); //determine total cost
-  if (costToBuy.lt("e1e9")) game.fire = Decimal.max(game.fire.sub(costToBuy), 0);
+  if (costToBuy.lt("e1e9")&&game.gameComps<2) game.fire = Decimal.max(game.fire.sub(costToBuy), 0);
   game[boughtString] = game[boughtString].add(amtToBuy);
   game[costString] = new Decimal(fireUpgradeBase[x]).pow(game[boughtString]).mul(fireUpgradeInitialCosts[x]).floor(); //update cost to reflect new count
   document.getElementById(costString).textContent = format(game[costString], 0);
@@ -204,7 +204,7 @@ function blueFireBuyMax(x) {
   let amtToSpend = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : game.blueFire; //provide an optional second argument for amount to spend
   let amtToBuy = Decimal.affordGeometricSeries(amtToSpend, blueFireUpgradeInitialCosts[x], blueFireUpgradeBase[x], game.blueFireUpgradesBought[x-1]); //calculate how many we can afford
   let costToBuy = Decimal.sumGeometricSeries(amtToBuy, blueFireUpgradeInitialCosts[x], blueFireUpgradeBase[x], game.blueFireUpgradesBought[x-1]); //determine total cost
-  if (costToBuy.lt("e1e9")) game.blueFire = game.blueFire.sub(costToBuy);
+  if (costToBuy.lt("e1e9")&&game.gameComps<2) game.blueFire = game.blueFire.sub(costToBuy);
   game.blueFireUpgradesBought[x-1] = game.blueFireUpgradesBought[x-1].add(amtToBuy);
   game.blueFireUpgradeCosts[x-1] = new Decimal(blueFireUpgradeBase[x]).pow(game.blueFireUpgradesBought[x-1]).mul(blueFireUpgradeInitialCosts[x]).floor(); //update cost to reflect new count
   document.getElementById('blueFireUpgrade' + x + 'Cost').textContent = format(game.blueFireUpgradeCosts[x-1], 0);
@@ -232,7 +232,7 @@ function blueFireAutoMaxAll() {
 
 function buyHolyFireUpgrade(x) {
   if (!game.holyFire.gte(game.holyFireUpgradeCosts[x-1])) return; //make sure that we can afford the upgrade
-  if (new Decimal((game.holyFireUpgradeCosts[x-1])).lt("e1e9")) game.holyFire = game.holyFire.sub(game.holyFireUpgradeCosts[x-1]);
+  if (new Decimal((game.holyFireUpgradeCosts[x-1])).lt("e1e9")&&game.gameComps<2) game.holyFire = game.holyFire.sub(game.holyFireUpgradeCosts[x-1]);
   game.holyFireUpgradesBought[x-1] = game.holyFireUpgradesBought[x-1].add(1);
   game.holyFireUpgradeCosts[x-1] = new Decimal(holyFireUpgradeBase[x]).pow(game.holyFireUpgradesBought[x-1]).mul(holyFireUpgradeInitialCosts[x]).floor(); //update cost to reflect new count
   document.getElementById('holyFireUpgrade' + x + 'Cost').textContent = format(game.holyFireUpgradeCosts[x-1], 0);
@@ -242,7 +242,7 @@ function holyFireBuyMax(x) {
   let amtToSpend = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : game.holyFire; //provide an optional second argument for amount to spend
   let amtToBuy = Decimal.affordGeometricSeries(amtToSpend, holyFireUpgradeInitialCosts[x], holyFireUpgradeBase[x], game.holyFireUpgradesBought[x-1]); //calculate how many we can afford
   let costToBuy = Decimal.sumGeometricSeries(amtToBuy, holyFireUpgradeInitialCosts[x], holyFireUpgradeBase[x], game.holyFireUpgradesBought[x-1]); //determine total cost
-  if (costToBuy.lt("e1e9")) game.holyFire = game.holyFire.sub(costToBuy);
+  if (costToBuy.lt("e1e9")&&game.gameComps<2) game.holyFire = game.holyFire.sub(costToBuy);
   game.holyFireUpgradesBought[x-1] = game.holyFireUpgradesBought[x-1].add(amtToBuy);
   game.holyFireUpgradeCosts[x-1] = new Decimal(holyFireUpgradeBase[x]).pow(game.holyFireUpgradesBought[x-1]).mul(holyFireUpgradeInitialCosts[x]).floor(); //update cost to reflect new count
   document.getElementById('holyFireUpgrade' + x + 'Cost').textContent = format(game.holyFireUpgradeCosts[x-1], 0);
