@@ -1,7 +1,7 @@
 //Unlocks magic
 function unlockMagic() {
   if (game.gold.gte(1e15)) {
-    game.gold = game.gold.sub(1e15)
+    if (game.gameComps < 2) { game.gold = game.gold.sub(1e15) }
     document.getElementById("unlockMagicButton").style.display = "none"
     document.getElementById("confirmationToggleBox").style.display = "block"
     document.getElementsByClassName("box")[6].style.display = "block"
@@ -79,7 +79,7 @@ function magicReset(triggerLayer = "magic") {
 function buyMagicUpgrade(x) {
   //Checks that the magic upgrade is not bought and that the player's magic is greater/equal to the corresponding upgrade cost
   if (game.magicUpgradesBought[x-1] != true && game.magic.gte(magicUpgradeCosts[x-1])) {
-    game.magic = game.magic.sub(magicUpgradeCosts[x-1])
+    if (game.gameComps < 2) { game.magic = game.magic.sub(magicUpgradeCosts[x-1]) }
     game.magicUpgradesBought[x-1] = true
     document.getElementsByClassName("magicUpgrade")[x-1].disabled = true
     if (x==8) document.getElementsByClassName("platinumUpgrade")[6].style.display = "block"
@@ -107,7 +107,7 @@ function magicUpgradeBuyMax() {for (i=1;i<21;i++) buyMagicUpgrade(i)}
 //Unlocks more magic upgrades lol
 function unlockMoreMagicUpgrades() {
   if (game.magifolds.gte(150000) && game.magic.gte(2e8)) {
-    game.magic = game.magic.sub(2e8)
+    if (game.gameComps < 2) { game.magic = game.magic.sub(2e8) }
     document.getElementById("moreMagicUpgradesButton").style.display = "none"
     document.getElementsByClassName("box")[7].style.height = "560px"
     document.getElementsByClassName("box")[7].style.top = (window.innerHeight / 2 + renderVars.posY + renderVars.diffY - 133) + "px"
@@ -118,7 +118,7 @@ function unlockMoreMagicUpgrades() {
 
 function unlockDarkMagicUpgrades() {
   if (game.gold.gte("e1000")) {
-    game.gold = game.gold.sub("e1000")
+    if (game.gameComps < 2) { game.gold = game.gold.sub("e1000") }
     document.getElementById("unlockDarkMagicUpgradesButton").style.display = "none"
     document.getElementsByClassName("box")[10].style.display = "block"
     addUnlock() //sets unlock to 9
@@ -129,7 +129,7 @@ function unlockDarkMagicUpgrades() {
 function buyDarkMagicUpgrade(x) {
   //Checks that the magic upgrade is not bought and that the player's magic is greater/equal to the corresponding upgrade cost
   if (game.darkMagicUpgradesBought[x-1] != true && game.magic.gte(darkMagicUpgradeCosts[x-1])) {
-    game.magic = game.magic.sub(darkMagicUpgradeCosts[x-1])
+    if (game.gameComps < 2) { game.magic = game.magic.sub(darkMagicUpgradeCosts[x-1]) }
     game.darkMagicUpgradesBought[x-1] = true
     document.getElementsByClassName("darkMagicUpgrade")[x-1].disabled = true
     if (x==4) document.getElementById("magifoldEffect").textContent = format(game.magifolds.pow(8), 2)
@@ -158,7 +158,7 @@ function darkMagicUpgradeBuyMax() {
 
 function moreDarkMagicUpgrades() {
   if (game.gold.gte("e6.66e16")) {
-    game.gold = game.gold.sub("e6.66e16")
+    if (game.gameComps < 2) { game.gold = game.gold.sub("e6.66e16") }
     document.getElementById("moreDarkMagicUpgradesButton").style.display = "none"
     for (i=10;i<20;i++) document.getElementsByClassName("darkMagicUpgrade")[i].style.display = "inline-block"
     addUnlock() //sets unlock to 19
