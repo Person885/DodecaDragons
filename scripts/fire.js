@@ -191,7 +191,7 @@ function fireAutoMaxAll() {
 
 function buyBlueFireUpgrade(x) {
   if (!game.blueFire.gte(game.blueFireUpgradeCosts[x-1])) return; //make sure that we can afford the upgrade
-  if (new Decimal(game.blueFireUpgradeCosts[x-1]).lt("e1e9")) game.blueFire = game.blueFire.sub(game.blueFireUpgradeCosts[x-1]);
+  if (new Decimal(game.blueFireUpgradeCosts[x-1]).lt("e1e9")&&game.gameComps<2) game.blueFire = game.blueFire.sub(game.blueFireUpgradeCosts[x-1]);
   game.blueFireUpgradesBought[x-1] = game.blueFireUpgradesBought[x-1].add(1);
   game.blueFireUpgradeCosts[x-1] = new Decimal(blueFireUpgradeBase[x]).pow(game.blueFireUpgradesBought[x-1]).mul(blueFireUpgradeInitialCosts[x]).floor(); //update cost to reflect new count
   document.getElementById('blueFireUpgrade' + x + 'Cost').textContent = format(game.blueFireUpgradeCosts[x-1], 0);
