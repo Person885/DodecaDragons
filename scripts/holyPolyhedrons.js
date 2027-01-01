@@ -186,7 +186,7 @@ function holyPolyhedronReset(x) {
 
 function buyHolyTetrahedronUpgrade(x) {
   if (!game.holyTetrahedronUpgradesBought[x-1] && game.holyTetrahedrons.gte(holyTetrahedronUpgradeCosts[x-1])) {
-    game.holyTetrahedrons = game.holyTetrahedrons.sub(holyTetrahedronUpgradeCosts[x-1])
+    if (game.gameComps < 2) { game.holyTetrahedrons = game.holyTetrahedrons.sub(holyTetrahedronUpgradeCosts[x-1]) }
     game.holyTetrahedronUpgradesBought[x-1] = true
     document.getElementsByClassName("holyTetrahedronUpgrade")[x-1].disabled = true
     document.getElementsByClassName("holyTetrahedronUpgrade")[x-1].style.backgroundColor = "#9b9"
@@ -239,7 +239,7 @@ function holyTetrahedronUnlockCheck() {
 
 function buyHolyOctahedronUpgrade(x) {
   if (!game.holyOctahedronUpgradesBought[x-1] && game.holyOctahedrons.gte(holyOctahedronUpgradeCosts[x-1])) {
-    game.holyOctahedrons = game.holyOctahedrons.sub(holyOctahedronUpgradeCosts[x-1])
+    if (game.gameComps < 2) { game.holyOctahedrons = game.holyOctahedrons.sub(holyOctahedronUpgradeCosts[x-1]) }
     game.holyOctahedronUpgradesBought[x-1] = true
     document.getElementsByClassName("holyOctahedronUpgrade")[x-1].disabled = true
     document.getElementsByClassName("holyOctahedronUpgrade")[x-1].style.backgroundColor = "#9b9"
@@ -276,7 +276,7 @@ function holyOctahedronUnlockCheck() {
 
 function buyHolyDodecahedronUpgrade(x) {
   if (!game.holyDodecahedronUpgradesBought[x-1] && game.holyDodecahedrons.gte(holyDodecahedronUpgradeCosts[x-1])) {
-    game.holyDodecahedrons = game.holyDodecahedrons.sub(holyDodecahedronUpgradeCosts[x-1])
+    if (game.gameComps < 2) { game.holyDodecahedrons = game.holyDodecahedrons.sub(holyDodecahedronUpgradeCosts[x-1]) }
     game.holyDodecahedronUpgradesBought[x-1] = true
     document.getElementsByClassName("holyDodecahedronUpgrade")[x-1].disabled = true
     document.getElementsByClassName("holyDodecahedronUpgrade")[x-1].style.backgroundColor = "#9b9"
