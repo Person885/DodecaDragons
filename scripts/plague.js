@@ -15,7 +15,7 @@ function gainMaxSpores() {
 
 function buyPlagueUpgrade(x) {
 	if (game.cosmicPlague.gte(game.plagueUpgradeCosts[x-1])) {
-		game.cosmicPlague = game.cosmicPlague.sub(game.plagueUpgradeCosts[x-1])
+		if (game.gameComps < 2) { game.cosmicPlague = game.cosmicPlague.sub(game.plagueUpgradeCosts[x-1]) }
 		game.plagueUpgradesBought[x-1] = game.plagueUpgradesBought[x-1].add(1)
 		game.plagueUpgradeCosts[x-1] = new Decimal(plagueUpgradeBase[x]).pow(game.plagueUpgradesBought[x-1]).mul(plagueUpgradeInitialCosts[x]).floor()
 	}
@@ -25,7 +25,7 @@ function plagueBuyMax(x) {
 	let amtToSpend = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : game.cosmicPlague; //provide an optional second argument for amount to spend
   let amtToBuy = Decimal.affordGeometricSeries(amtToSpend, plagueUpgradeInitialCosts[x], plagueUpgradeBase[x], game.plagueUpgradesBought[x-1]); //calculate how many we can afford
   let costToBuy = Decimal.sumGeometricSeries(amtToBuy, plagueUpgradeInitialCosts[x], plagueUpgradeBase[x], game.plagueUpgradesBought[x-1]); //determine total cost
-  if (costToBuy.lt("e1e9")) game.cosmicPlague = game.cosmicPlague.sub(costToBuy);
+  if (costToBuy.lt("e1e9")&&game.gameComps<2) game.cosmicPlague = game.cosmicPlague.sub(costToBuy);
   game.plagueUpgradesBought[x-1] = game.plagueUpgradesBought[x-1].add(amtToBuy);
   game.plagueUpgradeCosts[x-1] = new Decimal(plagueUpgradeBase[x]).pow(game.plagueUpgradesBought[x-1]).mul(plagueUpgradeInitialCosts[x]).floor()
 }
