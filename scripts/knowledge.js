@@ -95,9 +95,11 @@ function purchaseKnowledgeTrade(trade) {
   if (game[sigilColour1 + "Sigils"].gte(game["knowledgeTrade" + trade + "Amounts"][0]) && game[sigilColour2 + "Sigils"].gte(game["knowledgeTrade" + trade + "Amounts"][1]) && game[sigilColour3 + "Sigils"].gte(game["knowledgeTrade" + trade + "Amounts"][2])) {
     game.knowledge = game.knowledge.add(game["knowledgeTrade" + trade + "Reward"])
     if (game.knowledge.gte(game.highestKnowledge)) game.highestKnowledge = game.knowledge
-    game[sigilColour1 + "Sigils"] = game[sigilColour1 + "Sigils"].sub(game["knowledgeTrade" + trade + "Amounts"][0])
+    if (game.gameComps < 2) {
+	game[sigilColour1 + "Sigils"] = game[sigilColour1 + "Sigils"].sub(game["knowledgeTrade" + trade + "Amounts"][0])
     game[sigilColour2 + "Sigils"] = game[sigilColour2 + "Sigils"].sub(game["knowledgeTrade" + trade + "Amounts"][1])
     game[sigilColour3 + "Sigils"] = game[sigilColour3 + "Sigils"].sub(game["knowledgeTrade" + trade + "Amounts"][2])
+	}
     randomizeKnowledgeTrade(trade)
   }
 }
@@ -105,14 +107,14 @@ function purchaseKnowledgeTrade(trade) {
 function buyKnowledgeUpgrade(x) {
   //For each upgrade (if affordable): subtracts knowledge based on cost, adds 1 to the upgrade amount bought, updates the cost
   if (x==1 && game.knowledge.gte(game.knowledgeUpgradeCosts[0])) {
-    if (game.knowledgeUpgradeCosts[0].lt("e1e9")) game.knowledge = game.knowledge.sub(game.knowledgeUpgradeCosts[0])
+    if (game.knowledgeUpgradeCosts[0].lt("e1e9")&&game.gameComps<2) game.knowledge = game.knowledge.sub(game.knowledgeUpgradeCosts[0])
     game.knowledgeUpgradesBought[0] = game.knowledgeUpgradesBought[0].add(1)
     game.knowledgeUpgradeCosts[0] = new Decimal(2).pow(game.knowledgeUpgradesBought[0]).mul(20).floor()
     document.getElementById("knowledgeUpgrade1Cost").textContent = format(game.knowledgeUpgradeCosts[0], 0)
     document.getElementById("knowledgeUpgrade1Effect").textContent = format(new Decimal(2).pow(game.knowledgeUpgradesBought[0].pow(0.5)), 2)
   }
   else if (x==2 && game.knowledge.gte(game.knowledgeUpgradeCosts[1])) {
-    if (game.knowledgeUpgradeCosts[1].lt("e1e9")) game.knowledge = game.knowledge.sub(game.knowledgeUpgradeCosts[1])
+    if (game.knowledgeUpgradeCosts[1].lt("e1e9")&&game.gameComps<2) game.knowledge = game.knowledge.sub(game.knowledgeUpgradeCosts[1])
     game.knowledgeUpgradesBought[1] = game.knowledgeUpgradesBought[1].add(1)
     game.knowledgeUpgradeCosts[1] = new Decimal(5).pow(game.knowledgeUpgradesBought[1]).mul(50).floor()
     document.getElementById("knowledgeUpgrade2Cost").textContent = format(game.knowledgeUpgradeCosts[1], 0)
@@ -122,7 +124,7 @@ function buyKnowledgeUpgrade(x) {
     document.getElementById("knowledgeUpgrade2Effect").textContent = format(knowledgeUpgrade2Effect, 2)
   }
   else if (x==3 && game.knowledge.gte(100000)) {
-    game.knowledge = game.knowledge.sub(100000)
+    if (game.gameComps < 2) { game.knowledge = game.knowledge.sub(100000) }
     game.knowledgeUpgradesBought[2] = new Decimal(1)
     document.getElementsByClassName("knowledgeUpgrade")[2].disabled = true
     document.getElementsByClassName("box")[21].style.display = "block"
@@ -136,7 +138,7 @@ function knowledgeMaxAll() {
   //Determines the amount of upgrades the user can afford and the price, subtracts knowledge, adds to the upgrade amount, updates the cost
   KU1amountCanBuy = Decimal.affordGeometricSeries(game.knowledge.div(2), 20, 2, game.knowledgeUpgradesBought[0])
   KU1Cost = Decimal.sumGeometricSeries(KU1amountCanBuy, 20, 2, game.knowledgeUpgradesBought[0])
-  if (KU1Cost.lt("e1e9")) game.knowledge = game.knowledge.sub(KU1Cost)
+  if (KU1Cost.lt("e1e9")&&game.gameComps<2) game.knowledge = game.knowledge.sub(KU1Cost)
   game.knowledgeUpgradesBought[0] = game.knowledgeUpgradesBought[0].add(KU1amountCanBuy)
   game.knowledgeUpgradeCosts[0] = new Decimal(2).pow(game.knowledgeUpgradesBought[0]).mul(20).floor()
   document.getElementById("knowledgeUpgrade1Cost").textContent = format(game.knowledgeUpgradeCosts[0], 0)
@@ -144,7 +146,7 @@ function knowledgeMaxAll() {
 
   KU2amountCanBuy = Decimal.affordGeometricSeries(game.knowledge, 50, 5, game.knowledgeUpgradesBought[1])
   KU2Cost = Decimal.sumGeometricSeries(KU2amountCanBuy, 50, 5, game.knowledgeUpgradesBought[1])
-  if (KU2Cost.lt("e1e9")) game.knowledge = game.knowledge.sub(KU2Cost)
+  if (KU2Cost.lt("e1e9")&&game.gameComps<2) game.knowledge = game.knowledge.sub(KU2Cost)
   game.knowledgeUpgradesBought[1] = game.knowledgeUpgradesBought[1].add(KU2amountCanBuy)
   game.knowledgeUpgradeCosts[1] = new Decimal(5).pow(game.knowledgeUpgradesBought[1]).mul(50).floor()
   document.getElementById("knowledgeUpgrade2Cost").textContent = format(game.knowledgeUpgradeCosts[1], 0)
@@ -203,7 +205,7 @@ function buyMaxTomes() {
 function buyTomeUpgrade(x) {
   //Checks that the tome upgrade is not bought and that the player's tome amount is greater/equal to the corresponding upgrade cost
   if (x==12 && game.tomeUpgradesBought[11] != true && game.tomes.gte(tomeUpgradeCosts[11]) && game.darkMagicUpgradesBought[10]) {
-    game.tomes = game.tomes.sub(tomeUpgradeCosts[11])
+    if (game.gameComps < 2) { game.tomes = game.tomes.sub(tomeUpgradeCosts[11]) }
     game.tomeUpgradesBought[11] = true
     document.getElementsByClassName("tomeUpgrade")[11].disabled = true
     document.getElementsByClassName("box")[24].style.display = "block"
@@ -211,7 +213,7 @@ function buyTomeUpgrade(x) {
     addUnlock() //sets unlock to 20
   }
   else if (x==13 && game.tomeUpgradesBought[12] != true && game.tomes.gte(tomeUpgradeCosts[12]) && game.unlocks >= 20) {
-    game.tomes = game.tomes.sub(tomeUpgradeCosts[12])
+    if (game.gameComps < 2) { game.tomes = game.tomes.sub(tomeUpgradeCosts[12]) }
     game.tomeUpgradesBought[12] = true
     document.getElementsByClassName("tomeUpgrade")[12].disabled = true
     document.getElementsByClassName("box")[25].style.display = "block"
@@ -229,7 +231,7 @@ function buyTomeUpgrade(x) {
     addUnlock() //sets unlock to 21
   }
   else if (game.tomeUpgradesBought[x-1] != true && game.tomes.gte(tomeUpgradeCosts[x-1]) && x!=12 && x!=13) {
-    game.tomes = game.tomes.sub(tomeUpgradeCosts[x-1])
+    if (game.gameComps < 2) { game.tomes = game.tomes.sub(tomeUpgradeCosts[x-1]) }
     game.tomeUpgradesBought[x-1] = true
     document.getElementsByClassName("tomeUpgrade")[x-1].disabled = true
     if (x==5) {
